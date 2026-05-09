@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css?v=20" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="nav">
+        <div>
+          <div class="nav-logo">Discman</div>
+          <div class="nav-sub">send a voice postcard</div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Discman tabs">
+        <button class="tab active" data-tab="record" type="button">record</button>
+        <button class="tab" data-tab="preview" type="button">preview</button>
+      </nav>
+
+      <!-- RECORD -->
+      <main class="page active" id="page-record">
+        <section class="disc-stage">
+          <div class="disc-wrap">
+            <img
+              class="disc-img"
+              id="record-disc-img"
+              src="./images/discman_only_3_nobg.png"
+              alt="discman"
+            />
+            <div class="cd-overlay" id="record-cd" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="palette-stack" aria-label="Style and background">
+          <div class="label label--stacked">discman style</div>
+          <div class="palette-slot">
+            <div class="skin-row" id="skin-row"></div>
+          </div>
+          <div class="label label--stacked">background</div>
+          <div class="palette-slot">
+            <div class="dot-row" id="bg-row" aria-label="Background colors"></div>
+          </div>
+          <div class="label label--stacked">note</div>
+        </section>
+
+        <section class="section section--note">
+          <textarea
+            class="note-input"
+            id="note-input"
+            rows="2"
+            placeholder="I want to tell you something…"
+          ></textarea>
+        </section>
+
+        <section class="music-row" aria-label="Background music">
+          <div class="music-left">
+            <div class="label music-label">background music</div>
+            <div class="music-sub">mixes into your recording</div>
+          </div>
+          <div class="music-right">
+            <button class="music-play" id="music-preview" type="button" aria-label="Preview music">
+              play
+            </button>
+            <label class="music-toggle">
+              <input id="music-enabled" type="checkbox" checked />
+              <span>on</span>
+            </label>
+            <input
+              id="music-volume"
+              class="music-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="28"
+              aria-label="Background music volume"
+            />
+          </div>
+        </section>
+
+        <section class="rec-wrap">
+          <div class="rec-label" id="rec-label">Press to record</div>
+          <button class="rec-btn" id="rec-btn" type="button" aria-label="Press to record">
+            <div class="rec-dot" id="rec-dot" aria-hidden="true"></div>
+          </button>
+          <div class="rec-timer" id="rec-timer"></div>
+        </section>
+
+        <button class="btn btn-primary" id="cta-preview" type="button" disabled>
+          preview and share
+        </button>
+      </main>
+
+      <!-- PREVIEW -->
+      <main class="page" id="page-preview">
+        <section class="preview-card">
+          <div class="preview-inner">
+            <div class="preview-hero">
+              <div class="disc-wrap">
+                <img
+                  class="disc-img"
+                  id="preview-disc-img"
+                  src="./images/discman_only_3_nobg.png"
+                  alt="discman"
+                />
+                <div class="cd-overlay" id="preview-cd" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <div class="preview-note" id="preview-note"></div>
+
+              <div class="play-bar">
+                <button class="play-btn" id="play-btn" type="button" aria-label="Play/pause">
+                  <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true">
+                    <path id="play-icon" d="M1 1L9 6L1 11V1Z" fill="white" />
+                  </svg>
+                </button>
+                <div class="waveform" aria-hidden="true">
+                  <div class="wb" style="animation-delay: 0s"></div>
+                  <div class="wb" style="animation-delay: 0.12s"></div>
+                  <div class="wb" style="animation-delay: 0.06s"></div>
+                  <div class="wb" style="animation-delay: 0.18s"></div>
+                  <div class="wb" style="animation-delay: 0.03s"></div>
+                  <div class="wb" style="animation-delay: 0.15s"></div>
+                  <div class="wb" style="animation-delay: 0.09s"></div>
+                  <div class="wb" style="animation-delay: 0.21s"></div>
+                  <div class="wb" style="animation-delay: 0.04s"></div>
+                  <div class="wb" style="animation-delay: 0.14s"></div>
+                </div>
+                <div class="dur" id="dur">0:00</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="share">
+          <button class="btn btn-outline" id="cta-edit" type="button">edit recording</button>
+
+          <div class="share-upload-wrap">
+            <button class="btn btn-primary" id="cta-upload" type="button">upload and get link</button>
+          </div>
+
+          <div class="share-link-stack">
+            <div class="share-status" id="share-status" role="status" aria-live="polite"></div>
+
+            <div class="link-box" id="link-box" hidden>
+              <div class="link-txt" id="share-link"></div>
+              <button class="copy-btn" id="copy-btn" type="button">copy</button>
+            </div>
+
+            <div class="expiry">link expires in 30 days</div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">discman — voice postcards</footer>
+    </div>
+
+    <script src="./config.js?v=21"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+

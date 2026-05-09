@@ -1,0 +1,378 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#FFF8F0;--peach:#FADADD;--blush:#F2C4B0;--butter:#F5E6C8;
+  --caramel:#C9956C;--brown:#9B6B4B;--text:#3D2B1F;--mid:#9B7B6A;--light:#C4A99A;
+  --bg:#FFF8F0;
+}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);font-size:14px;font-weight:300;transition:background 0.4s;}
+.app{max-width:380px;margin:0 auto;min-height:100vh;background:var(--bg);transition:background 0.4s;}
+
+.nav{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,0.06);}
+.nav-logo{font-size:14px;font-weight:500;letter-spacing:0.1em;color:var(--brown);text-transform:uppercase;}
+.nav-sub{font-size:11px;color:var(--light);letter-spacing:0.08em;}
+
+.tabs{display:flex;border-bottom:1px solid rgba(0,0,0,0.06);}
+.tab{flex:1;padding:11px 0;text-align:center;font-size:11px;letter-spacing:0.1em;color:var(--light);cursor:pointer;border-bottom:1.5px solid transparent;transition:all 0.2s;text-transform:uppercase;}
+.tab.active{color:var(--caramel);border-bottom-color:var(--caramel);}
+
+.page{display:none;padding:24px 20px 40px;}
+.page.active{display:block;}
+
+.label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);margin-bottom:10px;}
+
+/* DISCMAN */
+.disc-stage{display:flex;justify-content:center;align-items:center;margin:12px 0 24px;}
+.disc-wrap{position:relative;width:200px;height:200px;}
+.disc-img{width:200px;height:200px;object-fit:contain;display:block;border-radius:16px;}
+.cd-overlay{
+  position:absolute;
+  width:116px;height:116px;
+  top:50%;left:50%;
+  transform:translate(-50%,-54%);
+  border-radius:50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255,220,220,0.7) 0deg,
+    rgba(255,240,200,0.7) 45deg,
+    rgba(200,240,220,0.7) 90deg,
+    rgba(200,220,255,0.7) 135deg,
+    rgba(230,200,255,0.7) 180deg,
+    rgba(255,210,230,0.7) 225deg,
+    rgba(255,220,180,0.7) 270deg,
+    rgba(220,240,200,0.7) 315deg,
+    rgba(255,220,220,0.7) 360deg
+  );
+  mix-blend-mode:screen;
+  pointer-events:none;
+  transition:opacity 0.3s;
+}
+.cd-overlay.spinning{animation:spin 4s linear infinite;}
+@keyframes spin{from{transform:translate(-50%,-54%) rotate(0deg);}to{transform:translate(-50%,-54%) rotate(360deg);}}
+
+/* SKIN SELECTOR */
+.skin-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.skin-opt{
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:all 0.18s;
+  overflow:hidden;flex-shrink:0;
+}
+.skin-opt img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.skin-opt.active{border-color:var(--brown);transform:scale(1.1);}
+
+/* BG DOTS */
+.dot-row{display:flex;gap:8px;margin-bottom:20px;}
+.dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:1.5px solid transparent;transition:all 0.15s;}
+.dot.active{border-color:var(--brown);transform:scale(1.1);}
+
+/* NOTE */
+.note-input{width:100%;background:white;border:1px solid var(--butter);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--text);resize:none;outline:none;line-height:1.6;}
+.note-input::placeholder{color:var(--light);}
+
+/* RECORD */
+.rec-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px 0;}
+.rec-btn{width:72px;height:72px;border-radius:50%;background:white;border:1.5px solid var(--blush);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;user-select:none;-webkit-user-select:none;}
+.rec-btn.recording{background:var(--peach);border-color:#E8635A;}
+.rec-dot{width:22px;height:22px;border-radius:50%;background:var(--caramel);transition:all 0.2s;}
+.rec-dot.recording{background:#E8635A;animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.rec-label{font-size:11px;color:var(--light);letter-spacing:0.08em;}
+.rec-timer{font-size:13px;color:var(--caramel);letter-spacing:0.12em;font-weight:400;min-height:20px;}
+
+/* SECTION */
+.section{margin-bottom:20px;}
+
+/* BUTTONS */
+.btn{width:100%;padding:13px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;letter-spacing:0.04em;cursor:pointer;transition:all 0.15s;text-align:center;border:none;}
+.btn-primary{background:var(--caramel);color:white;}
+.btn-primary:hover{background:var(--brown);}
+.btn-outline{background:transparent;border:1px solid var(--blush);color:var(--brown);}
+.btn-outline:hover{background:var(--peach);}
+
+/* STEPS */
+.steps{border:1px solid rgba(0,0,0,0.06);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+.step{display:flex;align-items:center;gap:14px;padding:14px 16px;background:white;}
+.step:not(:last-child){border-bottom:1px solid rgba(0,0,0,0.05);}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--butter);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--brown);font-weight:500;flex-shrink:0;}
+.step-name{font-size:13px;font-weight:400;color:var(--text);margin-bottom:1px;}
+.step-desc{font-size:12px;color:var(--mid);}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:4px 0 18px;}
+.dl{flex:1;height:1px;background:rgba(0,0,0,0.06);}
+.dt{font-size:10px;color:var(--light);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* HOME HEADER */
+.home-header{text-align:center;padding:0 0 20px;}
+.hero-title{font-size:22px;font-weight:300;color:var(--brown);line-height:1.4;margin-bottom:6px;}
+.hero-sub{font-size:13px;color:var(--mid);line-height:1.6;}
+
+/* PREVIEW CARD */
+.preview-card{background:white;border:1px solid rgba(0,0,0,0.06);border-radius:14px;padding:20px;margin-bottom:16px;}
+.preview-inner{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.preview-note{font-size:13px;color:var(--mid);text-align:center;line-height:1.6;font-style:italic;}
+.play-bar{display:flex;align-items:center;gap:10px;width:100%;background:var(--cream);border-radius:50px;padding:8px 10px;}
+.play-btn{width:32px;height:32px;border-radius:50%;background:var(--caramel);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:none;}
+.waveform{flex:1;height:20px;display:flex;align-items:center;gap:2px;}
+.wb{flex:1;background:var(--blush);border-radius:2px;animation:wv 1.4s ease-in-out infinite;}
+@keyframes wv{0%,100%{height:3px;}50%{height:14px;}}
+.dur{font-size:11px;color:var(--light);letter-spacing:0.05em;}
+
+/* SHARE */
+.link-box{display:flex;align-items:center;gap:8px;border:1px dashed var(--blush);border-radius:8px;padding:10px 14px;margin-bottom:10px;}
+.link-txt{flex:1;font-size:12px;color:var(--light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.copy-btn{font-size:11px;color:var(--caramel);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;}
+.expiry{font-size:11px;color:var(--light);text-align:center;margin-bottom:16px;}
+.via-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.via-item{background:white;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;}
+.via-icon{width:20px;height:20px;margin:0 auto 6px;border-radius:4px;}
+.via-label{font-size:10px;color:var(--mid);letter-spacing:0.06em;}
+.footer{padding:16px 20px;border-top:1px solid rgba(0,0,0,0.06);text-align:center;font-size:11px;color:var(--light);letter-spacing:0.06em;}
+</style>
+
+<div class="app" id="app">
+  <div class="nav">
+    <div class="nav-logo">Playmail</div>
+    <div class="nav-sub">voice postcard</div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('home')">home</div>
+    <div class="tab" onclick="showTab('record')">record</div>
+    <div class="tab" onclick="showTab('listen')">listen</div>
+  </div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-header">
+      <div class="hero-title">send a voice postcard</div>
+      <div class="hero-sub">Record your voice. Pick a style.<br>Share a link. Simple as that.</div>
+    </div>
+    <div class="disc-stage">
+      <div class="disc-wrap">
+        <img class="disc-img" id="home-disc-img" src="" alt="discman"/>
+        <div class="cd-overlay" id="home-cd"></div>
+      </div>
+    </div>
+    <div class="divider"><div class="dl"></div><div class="dt">how it works</div><div class="dl"></div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><div class="step-name">Record your voice</div><div class="step-desc">Up to 3 minutes. No account needed.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div><div class="step-name">Pick a style</div><div class="step-desc">Choose a discman skin and background.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div><div class="step-name">Share the link</div><div class="step-desc">Your friend opens it and hears you.</div></div></div>
+    </div>
+    <button class="btn btn-primary" onclick="showTab('record')">start recording</button>
+  </div>
+
+  <!-- RECORD -->
+  <div class="page" id="page-record">
+    <div class="disc-stage" style="margin-bottom:16px;">
+      <div class="disc-wrap">
+        <img class="disc-img" id="record-disc-img" src="" alt="discman"/>
+        <div class="cd-overlay" id="record-cd"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">discman style</div>
+      <div class="skin-row" id="skin-row"></div>
+    </div>
+
+    <div class="section">
+      <div class="label">background</div>
+      <div class="dot-row">
+        <div class="dot active" style="background:#FFF8F0;border:1px solid #e0d0c0;" onclick="selBg(this,'#FFF8F0')"></div>
+        <div class="dot" style="background:#FADADD;" onclick="selBg(this,'#FADADD')"></div>
+        <div class="dot" style="background:#F5E6C8;" onclick="selBg(this,'#F5E6C8')"></div>
+        <div class="dot" style="background:#E8EFF8;" onclick="selBg(this,'#E8EFF8')"></div>
+        <div class="dot" style="background:#E4EFE4;" onclick="selBg(this,'#E4EFE4')"></div>
+        <div class="dot" style="background:#F0EDF8;" onclick="selBg(this,'#F0EDF8')"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">note</div>
+      <textarea class="note-input" id="note-input" rows="2" placeholder="these songs made me think of you..."></textarea>
+    </div>
+
+    <div class="rec-wrap">
+      <div class="rec-label" id="rec-label">hold to record</div>
+      <div class="rec-btn" id="rec-btn"
+        onmousedown="startRec()" onmouseup="stopRec()"
+        ontouchstart="startRec(event)" ontouchend="stopRec()">
+        <div class="rec-dot" id="rec-dot"></div>
+      </div>
+      <div class="rec-timer" id="rec-timer"></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="showTab('listen')">preview and share</button>
+  </div>
+
+  <!-- LISTEN -->
+  <div class="page" id="page-listen">
+    <div class="preview-card">
+      <div class="preview-inner">
+        <div class="disc-wrap" style="width:120px;height:120px;">
+          <img class="disc-img" id="listen-disc-img" src="" alt="discman" style="width:120px;height:120px;border-radius:12px;"/>
+          <div class="cd-overlay" id="listen-cd" style="width:70px;height:70px;transform:translate(-50%,-54%);"></div>
+        </div>
+        <div class="preview-note" id="preview-note">these songs made me think of you...</div>
+        <div class="play-bar">
+          <button class="play-btn" id="play-btn" onclick="togglePlay()">
+            <svg width="10" height="12" viewBox="0 0 10 12"><path id="play-icon" d="M1 1L9 6L1 11V1Z" fill="white"/></svg>
+          </button>
+          <div class="waveform">
+            <div class="wb" style="animation-delay:0s"></div><div class="wb" style="animation-delay:0.12s"></div>
+            <div class="wb" style="animation-delay:0.06s"></div><div class="wb" style="animation-delay:0.18s"></div>
+            <div class="wb" style="animation-delay:0.03s"></div><div class="wb" style="animation-delay:0.15s"></div>
+            <div class="wb" style="animation-delay:0.09s"></div><div class="wb" style="animation-delay:0.21s"></div>
+            <div class="wb" style="animation-delay:0.04s"></div><div class="wb" style="animation-delay:0.14s"></div>
+          </div>
+          <div class="dur">0:42</div>
+        </div>
+      </div>
+    </div>
+    <div class="link-box">
+      <div class="link-txt">playmail.app/s/xk92m7...</div>
+      <button class="copy-btn">copy</button>
+    </div>
+    <div class="expiry">link expires in 30 days</div>
+    <div class="divider"><div class="dl"></div><div class="dt">send via</div><div class="dl"></div></div>
+    <div class="via-grid">
+      <div class="via-item"><div class="via-icon" style="background:#DCF8C6;border-radius:6px;"></div><div class="via-label">messages</div></div>
+      <div class="via-item"><div class="via-icon" style="background:linear-gradient(135deg,#f9c,#c9f,#9cf);border-radius:6px;"></div><div class="via-label">instagram</div></div>
+      <div class="via-item"><div class="via-icon" style="background:#D2E4FB;border-radius:6px;"></div><div class="via-label">email</div></div>
+    </div>
+    <div style="height:16px;"></div>
+    <button class="btn btn-outline" onclick="showTab('record')">edit recording</button>
+  </div>
+
+  <div class="footer">playmail — voice postcards</div>
+</div>
+
+<script>
+const SKINS = [
+  {key:'pink',   bg:'#FADADD', label:'Rose'},
+  {key:'lavender', bg:'#F0EDF8', label:'Lavender'},
+  {key:'mint',   bg:'#E8F4EC', label:'Mint'},
+  {key:'blue',   bg:'#E8EFF8', label:'Sky'},
+  {key:'amber',  bg:'#F5EDD8', label:'Amber'},
+];
+
+// Base64 images embedded
+const IMGS = {
+  pink: "/mnt/user-data/uploads/discman_only_3.jpg",
+  lavender: "/mnt/user-data/uploads/discman_only_7.jpg",
+  mint: "/mnt/user-data/uploads/discman_only_5.jpg",
+  blue: "/mnt/user-data/uploads/discman_only_6.jpg",
+  amber: "/mnt/user-data/uploads/discman_only_4.jpg",
+};
+
+let curSkin = 'pink';
+let playing = false;
+let isRec = false;
+let recInterval, recSecs = 0;
+
+function init() {
+  // Build skin selector
+  const row = document.getElementById('skin-row');
+  SKINS.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'skin-opt' + (s.key === curSkin ? ' active' : '');
+    el.innerHTML = `<img src="${IMGS[s.key]}" alt="${s.label}"/>`;
+    el.onclick = () => setSkin(el, s.key);
+    row.appendChild(el);
+  });
+  // Set initial disc images
+  updateDiscs();
+}
+
+function updateDiscs() {
+  ['home-disc-img','record-disc-img','listen-disc-img'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.src = IMGS[curSkin];
+  });
+}
+
+function setSkin(el, key) {
+  document.querySelectorAll('.skin-opt').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  curSkin = key;
+  updateDiscs();
+}
+
+function selBg(el, color) {
+  document.querySelectorAll('.dot-row .dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('app').style.background = color;
+  document.body.style.background = color;
+}
+
+function showTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  ['home','record','listen'].forEach((n,i) => {
+    if(n === name) document.querySelectorAll('.tab')[i].classList.add('active');
+  });
+  if(name === 'listen') {
+    const note = document.getElementById('note-input').value;
+    document.getElementById('preview-note').textContent = note || 'these songs made me think of you...';
+    updateDiscs();
+  }
+}
+
+function togglePlay() {
+  playing = !playing;
+  const cd = document.getElementById('listen-cd');
+  if(playing) {
+    cd.classList.add('spinning');
+    cd.style.animationDuration = '4s';
+  } else {
+    cd.classList.remove('spinning');
+  }
+}
+
+function startRec(e) {
+  if(e) e.preventDefault();
+  if(isRec) return;
+  isRec = true; recSecs = 0;
+  const btn = document.getElementById('rec-btn');
+  const dot = document.getElementById('rec-dot');
+  const lbl = document.getElementById('rec-label');
+  const cd = document.getElementById('record-cd');
+  btn.classList.add('recording');
+  dot.classList.add('recording');
+  lbl.textContent = 'recording...';
+  lbl.style.color = '#E8635A';
+  cd.classList.add('spinning');
+  recInterval = setInterval(() => {
+    recSecs++;
+    const m = Math.floor(recSecs / 60), s = recSecs % 60;
+    document.getElementById('rec-timer').textContent = m + ':' + String(s).padStart(2,'0');
+  }, 1000);
+}
+
+function stopRec() {
+  if(!isRec) return;
+  isRec = false;
+  clearInterval(recInterval);
+  const btn = document.getElementById('rec-btn');
+  const dot = document.getElementById('rec-dot');
+  const lbl = document.getElementById('rec-label');
+  const cd = document.getElementById('record-cd');
+  btn.classList.remove('recording');
+  dot.classList.remove('recording');
+  cd.classList.remove('spinning');
+  if(recSecs > 0) {
+    lbl.textContent = 'recorded — ready to share';
+    lbl.style.color = 'var(--caramel)';
+  } else {
+    lbl.textContent = 'hold to record';
+    lbl.style.color = 'var(--light)';
+    document.getElementById('rec-timer').textContent = '';
+  }
+}
+
+init();
+</script>

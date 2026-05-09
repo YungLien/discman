@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css?v=20" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="nav">
+        <div>
+          <div class="nav-logo">Discman</div>
+          <div class="nav-sub">voice postcard</div>
+        </div>
+      </header>
+
+      <main class="page active">
+        <section class="preview-card">
+          <div class="preview-inner">
+            <div class="disc-wrap disc-wrap--sm">
+              <img
+                class="disc-img disc-img--sm"
+                id="disc-img"
+                src="./images/discman_only_3_nobg.png"
+                alt="discman"
+              />
+              <div class="cd-overlay cd-overlay--sm" id="cd" aria-hidden="true"></div>
+            </div>
+
+            <div class="preview-note" id="note"></div>
+
+            <div class="play-bar">
+              <button class="play-btn" id="play-btn" type="button" aria-label="Play/pause">
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true">
+                  <path id="play-icon" d="M1 1L9 6L1 11V1Z" fill="white" />
+                </svg>
+              </button>
+              <div class="waveform" aria-hidden="true">
+                <div class="wb" style="animation-delay: 0s"></div>
+                <div class="wb" style="animation-delay: 0.12s"></div>
+                <div class="wb" style="animation-delay: 0.06s"></div>
+                <div class="wb" style="animation-delay: 0.18s"></div>
+                <div class="wb" style="animation-delay: 0.03s"></div>
+                <div class="wb" style="animation-delay: 0.15s"></div>
+                <div class="wb" style="animation-delay: 0.09s"></div>
+                <div class="wb" style="animation-delay: 0.21s"></div>
+                <div class="wb" style="animation-delay: 0.04s"></div>
+                <div class="wb" style="animation-delay: 0.14s"></div>
+              </div>
+              <div class="dur" id="dur">0:00</div>
+            </div>
+
+            <div class="listen-status" id="status" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">discman — voice postcards</footer>
+    </div>
+
+    <script src="./config.js?v=21"></script>
+    <script type="module" src="./listen.js"></script>
+  </body>
+</html>
+
