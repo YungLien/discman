@@ -1,32 +1,35 @@
-## Playmail (discman)
+# Discman
 
-### What this is
-Voice postcard web app. Record a short message, style it, share a link. Recipient opens the link and plays it in a Discman UI.
+Voice postcard web app. Record a short message, style it with a retro Discman skin, share a link. Recipient opens the link and plays it back.
+
+**Live site:** https://discman-voice.netlify.app/  
+**GitHub:** https://github.com/YungLien/discman
+
+---
 
 ### Files
-- `index.html`: home + record + preview (tab-based single page)
-- `listen.html`: recipient page
-- `style.css`: styles
-- `app.js`: recording + Supabase upload/fetch + UI state
-- `supabase.sql`: table + minimal RLS policies
-- `images/`: Discman skins (`pink.jpg`, `lavender.jpg`, `mint.jpg`, `blue.jpg`, `amber.jpg`)
+- `index.html` — home + record + preview (tab-based single page)
+- `listen.html` — recipient listen page
+- `app.js` — recording + Supabase upload/fetch + UI state
+- `listen.js` — listen page logic
+- `style.css` — all styles
+- `config.js` — Supabase credentials (fill in your own if self-hosting)
+- `config.example.js` — template for config.js
+- `supabase.sql` — table + RLS policies
+- `storage_policies.sql` — Supabase storage bucket policies
+- `images/` — Discman skins (`pink.jpg`, `lavender.jpg`, `mint.jpg`, `blue.jpg`, `amber.jpg`)
 
-### Supabase setup (MVP)
+---
+
+### Supabase setup (if self-hosting)
 1. Create a project in Supabase.
 2. Create a **Storage bucket** named `audio` with **public read**.
 3. Run `supabase.sql` in the SQL editor.
 4. Get your `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-5. Fill `config.js` (or copy `config.example.js` → `config.js`) with your Supabase URL + anon key.
-6. (Optional) Copy `.env.example` → `.env` for your own reference (do not commit `.env`).
+5. Copy `config.example.js` → `config.js` and fill in your credentials.
 
 ### Run locally
-Use any static server (so `listen.html` can fetch and audio can play).
-
-
-Example:
 ```bash
 python3 -m http.server 5174
 ```
-
 Then open `http://localhost:5174`.
-
